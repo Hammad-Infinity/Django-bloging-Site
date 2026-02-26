@@ -1,0 +1,21 @@
+{% extends "blog/base.html" %}
+{% block content %}
+<div class="container py-5" role="main">
+  <h1>Signed out</h1>
+  <p>You have successfully signed out. You will be redirected to the homepage in <span id="count">5</span> seconds.</p>
+  <p><a href="{% url 'login' %}">Sign in again</a> · <a href="{% url 'blog-home' %}">Go to homepage</a></p>
+</div>
+
+<script>
+  let sec = 5;
+  const el = document.getElementById('count');
+  const iv = setInterval(() => {
+    sec -= 1;
+    el.textContent = sec;
+    if (sec <= 0) {
+      clearInterval(iv);
+      window.location = "{% url 'blog-home' %}";
+    }
+  }, 1000);
+</script>
+{% endblock %}

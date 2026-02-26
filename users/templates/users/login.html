@@ -1,0 +1,31 @@
+{% extends "blog/base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height:70vh;">
+  <div class="card card-dark shadow-sm" style="max-width:520px; width:100%;">
+    <div class="card-body p-4">
+      <h3 class="mb-3 text-white">Welcome back</h3>
+      <p class="small muted-light mb-4">Sign in to your account to continue.</p>
+
+      <form method="POST" novalidate>
+        {% csrf_token %}
+        <fieldset class="form-group mb-3">
+          <legend class="border-bottom pb-2 mb-3 text-white">Log In</legend>
+          {{ form|crispy }}
+        </fieldset>
+
+        <div class="mb-3">
+          <button class="btn btn-accent w-100" type="submit">login</button>
+        </div>
+      </form>
+
+      <div class="border-top pt-3 mt-3">
+        <small class="text-muted">
+          Need An Account?
+          <a class="ms-2 text-decoration-none" href="{% url 'register' %}">Sign Up Now</a>
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
